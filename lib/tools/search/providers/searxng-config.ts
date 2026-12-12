@@ -21,10 +21,7 @@ function normalizeBaseUrl(url: string): string {
 function parseCsvUrls(value: string | undefined): string[] {
   if (!value) return []
 
-  return value
-    .split(',')
-    .map(normalizeBaseUrl)
-    .filter(Boolean)
+  return value.split(',').map(normalizeBaseUrl).filter(Boolean)
 }
 
 export function getSearXNGFallbackUrls(): string[] {

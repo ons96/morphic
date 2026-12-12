@@ -209,3 +209,12 @@ The `.mcp.json` file in the project root enables team-wide MCP tool sharing. AI 
 - Improved debugging and error diagnostics
 - Context-aware code suggestions
 - Live application state querying
+
+<!-- workspace-pointer -->
+
+## Workspace policy (read before acting)
+
+The autonomy default - act when the work is safe, recommended, reversible and
+will not break anything - and the irreversible-change policy both live in
+`~/CodingProjects/AGENTS.md`. They apply in this repo too. A rule stated below
+overrides them only where it is more restrictive.
