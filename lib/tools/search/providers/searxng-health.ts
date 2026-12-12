@@ -2,7 +2,10 @@ const instanceFailureUntil = new Map<string, number>()
 const adaptiveTimeoutByInstance = new Map<string, number>()
 
 function getFailureCooldownMs(): number {
-  const parsed = parseInt(process.env.SEARXNG_FAILURE_COOLDOWN_MS || '60000', 10)
+  const parsed = parseInt(
+    process.env.SEARXNG_FAILURE_COOLDOWN_MS || '60000',
+    10
+  )
   if (Number.isNaN(parsed)) return 60000
 
   return Math.min(300000, Math.max(5000, parsed))
@@ -83,7 +86,10 @@ export function reduceAdaptiveSearXNGTimeout(
     return
   }
 
-  const softened = Math.max(baseTimeoutMs, Math.floor((current + boundedDuration) / 2))
+  const softened = Math.max(
+    baseTimeoutMs,
+    Math.floor((current + boundedDuration) / 2)
+  )
   if (softened === baseTimeoutMs) {
     adaptiveTimeoutByInstance.delete(url)
   } else {

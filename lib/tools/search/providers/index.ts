@@ -32,7 +32,9 @@ export function hasProviderCredentials(provider: SearchProviderType): boolean {
     case 'firecrawl':
       return Boolean(process.env.FIRECRAWL_API_KEY)
     case 'brave':
-      return Boolean(process.env.BRAVE_SEARCH_API_KEY || process.env.BRAVE_API_KEY)
+      return Boolean(
+        process.env.BRAVE_SEARCH_API_KEY || process.env.BRAVE_API_KEY
+      )
     default:
       return false
   }
@@ -44,9 +46,8 @@ export function getProviderFallbackOrder(
   const explicit = (process.env.SEARCH_PROVIDER_FALLBACK_ORDER || '')
     .split(',')
     .map(entry => entry.trim() as SearchProviderType)
-    .filter(
-      (entry): entry is SearchProviderType =>
-        FREE_TIER_PROVIDER_PRIORITY.includes(entry)
+    .filter((entry): entry is SearchProviderType =>
+      FREE_TIER_PROVIDER_PRIORITY.includes(entry)
     )
 
   const baseOrder =
@@ -54,8 +55,8 @@ export function getProviderFallbackOrder(
 
   const chosenPrimary =
     preferred ||
-    ((process.env.SEARCH_API as SearchProviderType) ||
-      FREE_TIER_PROVIDER_PRIORITY[0])
+    (process.env.SEARCH_API as SearchProviderType) ||
+    FREE_TIER_PROVIDER_PRIORITY[0]
 
   const merged = [chosenPrimary, ...baseOrder]
   const uniqueOrdered = Array.from(new Set(merged))

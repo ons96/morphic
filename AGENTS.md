@@ -211,6 +211,7 @@ The `.mcp.json` file in the project root enables team-wide MCP tool sharing. AI 
 - Live application state querying
 
 <!-- workspace-pointer -->
+
 ## Workspace policy (read before acting)
 
 The autonomy default - act when the work is safe, recommended, reversible and

@@ -16,7 +16,10 @@ import {
 } from './search/providers'
 
 function getMinimumResultsForProviderSuccess(): number {
-  const parsed = parseInt(process.env.SEARCH_PROVIDER_MIN_RESULTS_FOR_SUCCESS || '1', 10)
+  const parsed = parseInt(
+    process.env.SEARCH_PROVIDER_MIN_RESULTS_FOR_SUCCESS || '1',
+    10
+  )
   if (Number.isNaN(parsed)) return 1
 
   return Math.min(20, Math.max(0, parsed))
@@ -106,7 +109,9 @@ export function createSearchTool(fullModel: string) {
 
       const providerOrder = getProviderFallbackOrder(preferredProvider)
       if (providerOrder.length === 0) {
-        throw new Error('No search providers are configured with valid credentials')
+        throw new Error(
+          'No search providers are configured with valid credentials'
+        )
       }
 
       const minResultsForSuccess = getMinimumResultsForProviderSuccess()
@@ -119,7 +124,8 @@ export function createSearchTool(fullModel: string) {
       try {
         for (const provider of providerOrder) {
           const effectiveSearchDepthForProvider =
-            provider === 'searxng' && process.env.SEARXNG_DEFAULT_DEPTH === 'advanced'
+            provider === 'searxng' &&
+            process.env.SEARXNG_DEFAULT_DEPTH === 'advanced'
               ? 'advanced'
               : effectiveSearchDepth || 'basic'
 
@@ -195,7 +201,10 @@ export function createSearchTool(fullModel: string) {
           }
         }
 
-        if (!searchResult || !hasUsableResults(searchResult, minResultsForSuccess)) {
+        if (
+          !searchResult ||
+          !hasUsableResults(searchResult, minResultsForSuccess)
+        ) {
           throw new Error(
             `All search providers failed or returned no usable results: ${providerErrors.join(' | ')}`
           )

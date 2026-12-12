@@ -18,7 +18,9 @@ type ExaSearchApiResponse = {
 }
 
 function getExaSearchType(): ExaSearchType {
-  const configured = (process.env.EXA_SEARCH_TYPE || 'fast').trim().toLowerCase()
+  const configured = (process.env.EXA_SEARCH_TYPE || 'fast')
+    .trim()
+    .toLowerCase()
   const allowed: ExaSearchType[] = [
     'keyword',
     'neural',
@@ -36,7 +38,10 @@ function getExaSearchType(): ExaSearchType {
 }
 
 function getExaHighlightsMaxCharacters(): number {
-  const parsed = parseInt(process.env.EXA_HIGHLIGHTS_MAX_CHARACTERS || '4000', 10)
+  const parsed = parseInt(
+    process.env.EXA_HIGHLIGHTS_MAX_CHARACTERS || '4000',
+    10
+  )
   if (Number.isNaN(parsed)) return 4000
 
   return Math.min(12000, Math.max(200, parsed))
@@ -51,9 +56,7 @@ function getExaMaxAgeHours(): number | undefined {
   return Math.min(24 * 30, Math.max(-1, parsed))
 }
 
-function getExaLivecrawlMode():
-  | ExaLivecrawlMode
-  | undefined {
+function getExaLivecrawlMode(): ExaLivecrawlMode | undefined {
   const configured = (process.env.EXA_LIVECRAWL_MODE || '').trim().toLowerCase()
   if (!configured) return undefined
 
@@ -135,7 +138,10 @@ export class ExaSearchProvider extends BaseSearchProvider {
 
       const exaResults = (await response.json()) as ExaSearchApiResponse
       if (!Array.isArray(exaResults.results)) {
-        throw this.createProviderError('Exa', 'Invalid response structure from Exa')
+        throw this.createProviderError(
+          'Exa',
+          'Invalid response structure from Exa'
+        )
       }
 
       return {

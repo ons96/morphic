@@ -135,7 +135,8 @@ export class SearXNGSearchProvider extends BaseSearchProvider {
         const message = error instanceof Error ? error.message : String(error)
         const isAbort =
           error instanceof Error &&
-          (error.name === 'AbortError' || message.toLowerCase().includes('abort'))
+          (error.name === 'AbortError' ||
+            message.toLowerCase().includes('abort'))
 
         lastError = error instanceof Error ? error : new Error(message)
 
@@ -176,7 +177,12 @@ export class SearXNGSearchProvider extends BaseSearchProvider {
 
     for (const apiUrl of orderedUrls) {
       try {
-        const url = this.buildSearchUrl(apiUrl, query, searchDepth, includeDomains)
+        const url = this.buildSearchUrl(
+          apiUrl,
+          query,
+          searchDepth,
+          includeDomains
+        )
         const { data } = await this.fetchWithTimeoutRescue(
           apiUrl,
           url.toString()
